@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect x="0" y="0" width="1400" height="1000" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<text x="40" y="40" font-size="20" font-weight="700" fill="#1b1f27" text-anchor="start" >AdaptLearn Researcher Console — modular frontend architecture (React + Redux Toolkit)</text>
+<text x="40" y="62" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" >Feature-based architecture · Container/Presenter · Redux Toolkit global state · listener middleware for cross-feature events · Mock REST API (MSW)</text>
+<rect x="30" y="80" width="1340" height="130" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="46" y="102" font-size="12" font-weight="700" fill="#4338ca" text-anchor="start" >APP LAYER  (src/app) — composition root: the only place that knows all features</text>
+<rect x="50" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="62" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >main.jsx</text>
+<text x="62" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >starts MSW mock API,</text>
+<text x="62" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >renders &lt;App/&gt;</text>
+<rect x="268" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="280" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >App.jsx</text>
+<text x="280" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >Redux &lt;Provider&gt;,</text>
+<text x="280" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >theme from settings</text>
+<rect x="486" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="498" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >router.jsx</text>
+<text x="498" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >routes, lazy-loaded pages,</text>
+<text x="498" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >RequireAuth guard</text>
+<rect x="704" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="716" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >AppLayout</text>
+<text x="716" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >shell: sidebar, topbar,</text>
+<text x="716" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >NotificationBell</text>
+<rect x="922" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="934" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >store.js</text>
+<text x="934" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >combineReducers(7 slices),</text>
+<text x="934" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >reset state on logout</text>
+<rect x="1140" y="115" width="200" height="80" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="1152" y="138" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >listeners.js</text>
+<text x="1152" y="158" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >listener middleware:</text>
+<text x="1152" y="174" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >cross-feature reactions</text>
+<g transform="translate(0,40)">
+<rect x="30" y="250" width="1340" height="330" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+<text x="46" y="272" font-size="12" font-weight="700" fill="#15803d" text-anchor="start" >FEATURES LAYER  (src/features/*) — independent slices, public API via index.js</text>
+<rect x="48" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="136.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >auth</text>
+<rect x="56" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="62" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="62" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LoginPage, ProfilePage</text>
+<text x="62" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LoginForm, ProfileForm,</text>
+<text x="62" y="376" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >RequireAuth</text>
+<rect x="56" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="62" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="62" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >authSlice</text>
+<text x="62" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >login · fetch/update profile</text>
+<rect x="56" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="62" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="62" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >authApi</text>
+<rect x="238" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="326.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >dashboard</text>
+<rect x="246" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="252" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="252" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >DashboardPage</text>
+<text x="252" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >KpiRow + shared charts</text>
+<rect x="246" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="252" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="252" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >dashboardSlice</text>
+<text x="252" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >fetchSummary</text>
+<rect x="246" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="252" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="252" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >dashboardApi</text>
+<rect x="428" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="516.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >learners</text>
+<rect x="436" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="442" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="442" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LearnersPage,</text>
+<text x="442" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LearnerDetailPage,</text>
+<text x="442" y="376" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LearnerTable</text>
+<rect x="436" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="442" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="442" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >learnersSlice</text>
+<text x="442" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >entity adapter, memo</text>
+<text x="442" y="460" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >selectors</text>
+<rect x="436" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="442" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="442" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >lib/behaviorMetrics</text>
+<text x="442" y="524" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >learnersApi</text>
+<rect x="618" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="706.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >content</text>
+<rect x="626" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="632" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="632" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >ContentPage (board)</text>
+<text x="632" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >ContentBoard, Card,</text>
+<text x="632" y="376" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >ContentForm</text>
+<rect x="626" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="632" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="632" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >contentSlice</text>
+<text x="632" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >entity adapter, CRUD</text>
+<text x="632" y="460" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >thunks</text>
+<rect x="626" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="632" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="632" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >lib/workflow</text>
+<text x="632" y="524" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >contentApi</text>
+<rect x="808" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="896.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >adaptation</text>
+<rect x="816" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="822" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="822" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >AdaptationPage</text>
+<text x="822" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >RulesForm,</text>
+<text x="822" y="376" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >DecisionSimulator</text>
+<rect x="816" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="822" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="822" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >adaptationSlice</text>
+<text x="822" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >fetch/save rules</text>
+<rect x="816" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="822" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="822" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >lib/adaptationEngine</text>
+<text x="822" y="524" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >adaptationApi</text>
+<rect x="998" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="1086.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >notifications</text>
+<rect x="1006" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1012" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="1012" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >NotificationsPage,</text>
+<text x="1012" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >NotificationBell,</text>
+<text x="1012" y="376" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >NotificationList</text>
+<rect x="1006" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1012" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="1012" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >notificationsSlice</text>
+<text x="1012" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >notificationAdded</text>
+<rect x="1006" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1012" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="1012" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >notificationsApi</text>
+<rect x="1188" y="288" width="176" height="278" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+<text x="1276.0" y="308" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle" >settings</text>
+<rect x="1196" y="318" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1202" y="332" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="start" >UI  containers → presenters</text>
+<text x="1202" y="348" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >SettingsPage</text>
+<text x="1202" y="362" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >SettingsForm</text>
+<rect x="1196" y="402" width="160" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1202" y="416" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" >MODEL  slice · thunks · selectors</text>
+<text x="1202" y="432" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >settingsSlice</text>
+<text x="1202" y="446" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >theme, error simulation</text>
+<rect x="1196" y="480" width="160" height="78" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="1202" y="494" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="start" >LOGIC / DATA ACCESS</text>
+<text x="1202" y="510" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >(local only)</text>
+<rect x="30" y="630" width="1340" height="140" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="46" y="652" font-size="12" font-weight="700" fill="#b45309" text-anchor="start" >SHARED LAYER  (src/shared) — reusable, domain-agnostic; never imports features</text>
+<rect x="50" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="62" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >ui/</text>
+<text x="62" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >Card, StatCard, Button, Badge,</text>
+<text x="62" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >AsyncBoundary, PageHeader</text>
+<rect x="268" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="280" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >ui/charts</text>
+<text x="280" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >LineChartCard, BarChartCard,</text>
+<text x="280" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >PieChartCard (Recharts)</text>
+<rect x="486" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="498" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >hooks/</text>
+<text x="498" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >useFetchOnMount,</text>
+<text x="498" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >useDebouncedValue</text>
+<rect x="704" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="716" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >model/asyncState</text>
+<text x="716" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >idle → loading →</text>
+<text x="716" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >succeeded | failed</text>
+<rect x="922" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="934" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >api/httpClient</text>
+<text x="934" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >single fetch wrapper: token,</text>
+<text x="934" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >errors, error simulation</text>
+<rect x="1140" y="665" width="200" height="90" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1152" y="688" font-size="13" font-weight="700" fill="#1b1f27" text-anchor="start" >lib/</text>
+<text x="1152" y="710" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >format, storage</text>
+<text x="1152" y="726" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >(safe localStorage)</text>
+<rect x="30" y="820" width="900" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="46" y="842" font-size="12" font-weight="700" fill="#334155" text-anchor="start" >DATA LAYER  (src/mocks) — Mock Service Worker REST API, 350–800 ms latency, optional 503 errors</text>
+<text x="46" y="866" font-size="11" font-weight="400" fill="#1f2937" text-anchor="start" >POST /api/auth/login · GET|PATCH /api/auth/me · GET /api/analytics/summary · GET /api/learners · GET /api/learners/:id/attempts</text>
+<text x="46" y="884" font-size="11" font-weight="400" fill="#1f2937" text-anchor="start" >GET|POST /api/content · PATCH|DELETE /api/content/:id · GET|PUT /api/adaptation/rules · GET /api/notifications</text>
+<text x="46" y="908" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start" >Seeded simulated learners (12), Mathematics = handwriting, History of Kazakhstan = keyboard; uses the same adaptationEngine</text>
+<rect x="960" y="820" width="410" height="110" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="980" y="846" font-size="13" font-weight="700" fill="#334155" text-anchor="start" >Future: real backend + mobile app</text>
+<text x="980" y="868" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >Same endpoints → only httpClient base URL changes;</text>
+<text x="980" y="886" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >adaptationEngine / behaviorMetrics are pure JS and</text>
+<text x="980" y="904" font-size="11" font-weight="400" fill="#374151" text-anchor="start" >can be reused by the mobile client (React Native).</text>
+</g>
+<line x1="700" y1="210" x2="700" y2="288" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="688" y="232" font-size="11" font-weight="500" fill="#475569" text-anchor="end" >app imports features only through index.js</text>
+<line x1="700" y1="620" x2="700" y2="668" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="712" y="650" font-size="11" font-weight="500" fill="#475569" text-anchor="start" >features import shared only — never each other</text>
+<line x1="1022" y1="795" x2="600" y2="858" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="830" y="838" font-size="11" font-weight="500" fill="#475569" text-anchor="start" >HTTP fetch /api/*</text>
+<line x1="706" y1="328" x2="1150" y2="197" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ahd)" stroke-dasharray="5 4"/>
+<line x1="896" y1="328" x2="1180" y2="197" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ahd)" stroke-dasharray="5 4"/>
+<line x1="1210" y1="197" x2="1086" y2="328" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ahd)" stroke-dasharray="5 4"/>
+<text x="688" y="256" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="end" >dashed: content / adaptation actions and any failed request</text>
+<text x="688" y="271" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="end" >→ listener middleware → notificationAdded (notifications)</text>
+</svg>

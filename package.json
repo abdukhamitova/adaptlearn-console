@@ -1,0 +1,32 @@
+{
+  "name": "adaptlearn-console",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Researcher console for an adaptive mobile learning system (modular React SPA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^6.30.6",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "msw": "^2.15.0",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
