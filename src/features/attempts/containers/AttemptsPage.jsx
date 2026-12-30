@@ -1,4 +1,4 @@
-import { Profiler, useState } from 'react';
+import { Profiler, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchAttemptLog, flagToggled, selectAttemptItems, selectAttemptLogRequest, selectFlagged,
@@ -14,7 +14,7 @@ import { useFetchOnMount } from '../../../shared/hooks';
 import { AsyncBoundary, Button, Card, PageHeader } from '../../../shared/ui';
 import { countRender, recordCommit } from '../../../shared/perf';
 
-/** INITIAL VERSION: straightforward code without any optimization. */
+/** EXPERIMENT: only the data processing is optimized (useMemo + one pass). */
 function AttemptLog() {
   countRender('AttemptLog');
   const dispatch = useDispatch();
@@ -25,10 +25,11 @@ function AttemptLog() {
   const [sort, setSort] = useState({ key: 'timestamp', dir: 'desc' });
   const [chartOpen, setChartOpen] = useState(false);
 
-  const enriched = enrichAttempts(items);
-  const visible = sortAttempts(filterAttempts(enriched, filters), sort);
-  const summary = summarize(visible);
-  const topicData = accuracyByTopic(visible);
+  const enriched = useMemo(() => enrichAttempts(items), [items]);
+  const filtered = useMemo(() => filterAttempts(enriched, filters), [enriched, filters]);
+  const visible = useMemo(() => sortAttempts(filtered, sort), [filtered, sort]);
+  const summary = useMemo(() => summarize(filtered), [filtered]);
+  const topicData = useMemo(() => (chartOpen ? accuracyByTopic(filtered) : []), [chartOpen, filtered]);
 
   const handleSort = (key) =>
     setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' }));
