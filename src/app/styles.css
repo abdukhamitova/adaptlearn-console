@@ -117,3 +117,15 @@ input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb
 .attempt--ok { background: var(--good-bg); color: var(--good); } .attempt--fail { background: var(--danger-bg); color: var(--danger); }
 .decision { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px; background: var(--surface-2); border-radius: var(--radius); }
 .decision p { width: 100%; margin: 0; }
+
+/* attempt log */
+.log { overflow-x: auto; }
+.log-row { display: grid; grid-template-columns: 64px 116px 120px minmax(120px, 1fr) 56px 84px 80px 84px 92px 44px; align-items: center; gap: 8px; height: 40px; min-width: 940px; padding: 0 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.log-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-row--head { color: var(--muted); font-size: 12px; }
+.log-row--head button { all: unset; cursor: pointer; font-weight: 600; }
+.log-row--head button:focus-visible, .flag:focus-visible { outline: 2px solid var(--primary); }
+.log-body { min-width: 940px; }
+.log-slow { color: var(--warn); font-weight: 600; }
+.flag { border: 0; background: none; cursor: pointer; font-size: 18px; color: var(--muted); }
+.flag--on { color: var(--warn); }

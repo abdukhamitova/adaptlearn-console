@@ -2,6 +2,7 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { authReducer, logout } from '../features/auth';
 import { dashboardReducer } from '../features/dashboard';
 import { learnersReducer } from '../features/learners';
+import { attemptsReducer } from '../features/attempts';
 import { contentReducer } from '../features/content';
 import { adaptationReducer } from '../features/adaptation';
 import { notificationsReducer } from '../features/notifications';
@@ -16,6 +17,7 @@ const appReducer = combineReducers({
   auth: authReducer,
   dashboard: dashboardReducer,
   learners: learnersReducer,
+  attempts: attemptsReducer,
   content: contentReducer,
   adaptation: adaptationReducer,
   notifications: notificationsReducer,

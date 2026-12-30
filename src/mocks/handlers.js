@@ -2,6 +2,7 @@ import { http, HttpResponse, delay } from 'msw';
 import {
   attemptsByLearner, buildSummary, content, db, learners, newContentId, serverNotifications,
 } from './data';
+import { getAttemptLog } from './attemptLog';
 
 /** Mock REST API. Every response has realistic latency; errors can be simulated. */
 const withLatency = (resolver) => async (info) => {
@@ -35,6 +36,8 @@ export const handlers = [
     if (!list) return HttpResponse.json({ message: 'Learner not found' }, { status: 404 });
     return HttpResponse.json(list);
   })),
+
+  http.get('/api/attempts', withLatency(() => HttpResponse.json(getAttemptLog()))),
 
   http.get('/api/content', withLatency(() => HttpResponse.json(content))),
   http.post('/api/content', withLatency(async ({ request }) => {
