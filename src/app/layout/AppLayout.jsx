@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { logout, selectCurrentUser } from '../../features/auth';
 import { NotificationBell, fetchNotifications } from '../../features/notifications';
-import { Button } from '../../shared/ui';
+import { Button, Spinner } from '../../shared/ui';
 
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
@@ -45,7 +45,10 @@ export function AppLayout() {
             <Button variant="ghost" size="sm" onClick={() => dispatch(logout())}>Log out</Button>
           </div>
         </header>
-        <main className="content"><Outlet /></main>
+        <main className="content">
+          {/* The shell stays on the screen while the chunk of a page is loading. */}
+          <Suspense fallback={<Spinner />}><Outlet /></Suspense>
+        </main>
       </div>
     </div>
   );

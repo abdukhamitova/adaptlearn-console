@@ -1,13 +1,15 @@
+import { memo } from 'react';
 import { Badge } from '../../../shared/ui';
 import { dateTime, seconds } from '../../../shared/lib/format';
 import { countRender } from '../../../shared/perf';
 
 const DECISION_TONE = { increase: 'good', decrease: 'warn', review: 'danger', keep: 'neutral' };
 
-export function AttemptRow({ attempt, flagged, onToggleFlag }) {
+/** Re-renders only when its own attempt, flag or position changes. */
+export const AttemptRow = memo(function AttemptRow({ attempt, flagged, onToggleFlag, rowIndex, style }) {
   countRender('AttemptRow');
   return (
-    <div className="log-row" role="row">
+    <div className="log-row" role="row" aria-rowindex={rowIndex} style={style}>
       <span role="cell">{attempt.id}</span>
       <span role="cell">{dateTime(attempt.timestamp)}</span>
       <span role="cell">{attempt.learner}</span>
@@ -23,11 +25,11 @@ export function AttemptRow({ attempt, flagged, onToggleFlag }) {
           className={`flag ${flagged ? 'flag--on' : ''}`}
           aria-pressed={flagged}
           aria-label={`Flag ${attempt.id} for review`}
-          onClick={onToggleFlag}
+          onClick={() => onToggleFlag(attempt.id)}
         >
           {flagged ? '★' : '☆'}
         </button>
       </span>
     </div>
   );
-}
+});

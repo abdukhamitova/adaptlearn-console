@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { countRender } from '../../../shared/perf';
 
 const COLUMNS = [
@@ -5,7 +6,7 @@ const COLUMNS = [
   ['correct', 'Result'], ['responseTimeMs', 'Response'], ['timeRatio', 'vs typical'], ['decision', 'Decision'],
 ];
 
-export function AttemptTableHeader({ sort, onSort }) {
+export const AttemptTableHeader = memo(function AttemptTableHeader({ sort, onSort }) {
   countRender('AttemptTableHeader');
   return (
     <div className="log-row log-row--head" role="row">
@@ -23,4 +24,4 @@ export function AttemptTableHeader({ sort, onSort }) {
       <span role="columnheader">Flag</span>
     </div>
   );
-}
+});

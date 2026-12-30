@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import { countRender } from '../../../shared/perf';
 
-export function AttemptFilters({ filters, onChange }) {
+export const AttemptFilters = memo(function AttemptFilters({ filters, onChange }) {
   countRender('AttemptFilters');
   return (
     <div className="row">
@@ -22,4 +23,4 @@ export function AttemptFilters({ filters, onChange }) {
       </select>
     </div>
   );
-}
+});

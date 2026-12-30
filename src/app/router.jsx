@@ -1,14 +1,30 @@
+import { lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
-import { RequireAuth, LoginPage, ProfilePage } from '../features/auth';
-import { DashboardPage } from '../features/dashboard';
-import { LearnersPage, LearnerDetailPage } from '../features/learners';
-import { AttemptsPage } from '../features/attempts';
-import { ContentPage } from '../features/content';
-import { AdaptationPage } from '../features/adaptation';
-import { NotificationsPage } from '../features/notifications';
-import { SettingsPage } from '../features/settings';
+import { RequireAuth, LoginPage, loadProfilePage } from '../features/auth';
+import { loadDashboardPage } from '../features/dashboard';
+import { loadLearnersPage, loadLearnerDetailPage } from '../features/learners';
+import { loadAttemptsPage } from '../features/attempts';
+import { loadContentPage } from '../features/content';
+import { loadAdaptationPage } from '../features/adaptation';
+import { loadNotificationsPage } from '../features/notifications';
+import { loadSettingsPage } from '../features/settings';
 import { ErrorState } from '../shared/ui';
+
+/**
+ * Every page is a separate chunk that is downloaded when the route is first opened.
+ * Only LoginPage (1 kB) is in the main bundle: as a chunk it cost one more request
+ * on the first screen and made it slower.
+ */
+const ProfilePage = lazy(loadProfilePage);
+const DashboardPage = lazy(loadDashboardPage);
+const LearnersPage = lazy(loadLearnersPage);
+const LearnerDetailPage = lazy(loadLearnerDetailPage);
+const ContentPage = lazy(loadContentPage);
+const AdaptationPage = lazy(loadAdaptationPage);
+const NotificationsPage = lazy(loadNotificationsPage);
+const SettingsPage = lazy(loadSettingsPage);
+const AttemptsPage = lazy(loadAttemptsPage);
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },

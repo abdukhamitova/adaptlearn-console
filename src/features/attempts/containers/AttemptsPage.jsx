@@ -1,4 +1,6 @@
-import { Profiler, useState } from 'react';
+import {
+  lazy, Profiler, Suspense, useCallback, useMemo, useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchAttemptLog, flagToggled, selectAttemptItems, selectAttemptLogRequest, selectFlagged,
@@ -9,12 +11,16 @@ import {
 import { AttemptFilters } from '../components/AttemptFilters';
 import { AttemptSummary } from '../components/AttemptSummary';
 import { AttemptTable } from '../components/AttemptTable';
-import TopicChart from '../components/TopicChart';
 import { useFetchOnMount } from '../../../shared/hooks';
-import { AsyncBoundary, Button, Card, PageHeader } from '../../../shared/ui';
+import {
+  AsyncBoundary, Button, Card, PageHeader, Spinner,
+} from '../../../shared/ui';
 import { countRender, recordCommit } from '../../../shared/perf';
 
-/** INITIAL VERSION: straightforward code without any optimization. */
+/** The chart library is downloaded only when the researcher opens the chart. */
+const TopicChart = lazy(() => import('../components/TopicChart'));
+
+/** OPTIMIZED VERSION: memoized data steps, stable callbacks, virtualized table, lazy chart. */
 function AttemptLog() {
   countRender('AttemptLog');
   const dispatch = useDispatch();
@@ -25,13 +31,18 @@ function AttemptLog() {
   const [sort, setSort] = useState({ key: 'timestamp', dir: 'desc' });
   const [chartOpen, setChartOpen] = useState(false);
 
-  const enriched = enrichAttempts(items);
-  const visible = sortAttempts(filterAttempts(enriched, filters), sort);
-  const summary = summarize(visible);
-  const topicData = accuracyByTopic(visible);
+  // Each step runs again only when its own input changes.
+  const enriched = useMemo(() => enrichAttempts(items), [items]);
+  const filtered = useMemo(() => filterAttempts(enriched, filters), [enriched, filters]);
+  const visible = useMemo(() => sortAttempts(filtered, sort), [filtered, sort]);
+  const summary = useMemo(() => summarize(filtered), [filtered]);
+  const topicData = useMemo(() => (chartOpen ? accuracyByTopic(filtered) : []), [chartOpen, filtered]);
 
-  const handleSort = (key) =>
-    setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' }));
+  // Stable references, otherwise React.memo in the children would not work.
+  const handleFilters = useCallback((change) => setFilters((f) => ({ ...f, ...change })), []);
+  const handleSort = useCallback((key) =>
+    setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' })), []);
+  const handleToggleFlag = useCallback((id) => dispatch(flagToggled(id)), [dispatch]);
 
   return (
     <>
@@ -46,14 +57,16 @@ function AttemptLog() {
       />
       <AsyncBoundary status={status} error={error} onRetry={reload} loadingLabel="Loading attempt log…">
         <AttemptSummary summary={summary} flaggedCount={Object.keys(flagged).length} />
-        {chartOpen && <TopicChart data={topicData} />}
-        <Card actions={<AttemptFilters filters={filters} onChange={(change) => setFilters((f) => ({ ...f, ...change }))} />}>
+        {chartOpen && (
+          <Suspense fallback={<Spinner label="Loading chart…" />}><TopicChart data={topicData} /></Suspense>
+        )}
+        <Card actions={<AttemptFilters filters={filters} onChange={handleFilters} />}>
           <AttemptTable
             attempts={visible}
             flagged={flagged}
             sort={sort}
             onSort={handleSort}
-            onToggleFlag={(id) => dispatch(flagToggled(id))}
+            onToggleFlag={handleToggleFlag}
           />
         </Card>
       </AsyncBoundary>

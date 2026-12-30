@@ -9,17 +9,24 @@ export function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-/** Typical (median) response time of attempts with the same topic and difficulty. */
-export function typicalTime(attempts, topic, difficulty) {
-  return median(
-    attempts.filter((a) => a.topic === topic && a.difficulty === difficulty).map((a) => a.responseTimeMs),
-  );
+const groupKey = (a) => `${a.topic}|${a.difficulty}`;
+
+/** Typical (median) response time of every topic + difficulty group, one pass over the data. */
+export function typicalTimes(attempts) {
+  const groups = new Map();
+  for (const a of attempts) {
+    const key = groupKey(a);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(a.responseTimeMs);
+  }
+  return new Map([...groups].map(([key, times]) => [key, median(times)]));
 }
 
 /** Adds timeRatio (1 = typical speed) and slow to every attempt. */
 export function enrichAttempts(attempts) {
+  const typical = typicalTimes(attempts);
   return attempts.map((a) => {
-    const timeRatio = a.responseTimeMs / typicalTime(attempts, a.topic, a.difficulty);
+    const timeRatio = a.responseTimeMs / typical.get(groupKey(a));
     return { ...a, timeRatio, slow: timeRatio >= SLOW_FACTOR };
   });
 }
