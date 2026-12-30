@@ -24,7 +24,7 @@ The researcher uses this console to analyse learner behaviour, manage content bl
 
 ## Assignment 2: performance optimization
 
-| Metric (5,000 rows) | Initial (`a2-initial`) | Optimized (`a2-optimized`) |
+| Metric (5,000 rows) | Initial (branch `a2-initial-version`) | Optimized (`main`) |
 |---|---:|---:|
 | Sort: click to next paint | 2,480 ms | 24 ms |
 | Rows rendered when one row is flagged | 5,000 | 1 |

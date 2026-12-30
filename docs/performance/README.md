@@ -4,8 +4,8 @@ Page under test: **Attempt log** (`/attempts`), 5,000 simulated attempts. Number
 
 | Version | Git reference |
 |---|---|
-| Initial, without optimizations | tag `a2-initial` (branch `a2-initial-version`) |
-| Optimized | tag `a2-optimized` (branch `main`) |
+| Initial, without optimizations | branch `a2-initial-version` |
+| Optimized | branch `main` |
 | Only virtualization | branch `experiment/virtualization-only` |
 | Only data processing (one pass + `useMemo`) | branch `experiment/data-processing-only` |
 | Data processing + `React.memo` / `useCallback`, no virtualization | branch `experiment/no-virtualization` |
@@ -23,7 +23,7 @@ imports on purpose, so that the effect of code splitting can be measured.
 ## How to repeat
 
 ```bash
-git checkout a2-initial      # or main
+git checkout a2-initial-version      # or main
 npm install
 npm run build                # dist/
 npm run build:profile        # dist-profile/, React Profiler works in this production build
