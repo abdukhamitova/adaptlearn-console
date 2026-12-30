@@ -4,10 +4,10 @@ import { countRender } from '../../../shared/perf';
 
 const DECISION_TONE = { increase: 'good', decrease: 'warn', review: 'danger', keep: 'neutral' };
 
-export function AttemptRow({ attempt, flagged, onToggleFlag }) {
+export function AttemptRow({ attempt, flagged, onToggleFlag, rowIndex, style }) {
   countRender('AttemptRow');
   return (
-    <div className="log-row" role="row">
+    <div className="log-row" role="row" aria-rowindex={rowIndex} style={style}>
       <span role="cell">{attempt.id}</span>
       <span role="cell">{dateTime(attempt.timestamp)}</span>
       <span role="cell">{attempt.learner}</span>
