@@ -1,0 +1,242 @@
+{
+ "name": "exp-virt",
+ "runs": 3,
+ "interactions": {
+  "firstRenderMs": 1133.2,
+  "heapMB": 10.4,
+  "domNodes": 361,
+  "type": {
+   "latencyMs": 1168,
+   "renderMs": 10056.5,
+   "slowestCommitMs": 1156.5,
+   "commits": 9,
+   "pageRenders": 9,
+   "rowRenders": 171,
+   "headerRenders": 9,
+   "filterRenders": 9,
+   "summaryRenders": 9
+  },
+  "sort": {
+   "latencyMs": 1128,
+   "renderMs": 1110.8,
+   "slowestCommitMs": 1110.8,
+   "commits": 1,
+   "pageRenders": 1,
+   "rowRenders": 19,
+   "headerRenders": 1,
+   "filterRenders": 1,
+   "summaryRenders": 1
+  },
+  "flag": {
+   "latencyMs": 1104,
+   "renderMs": 1092.4,
+   "slowestCommitMs": 1092.4,
+   "commits": 1,
+   "pageRenders": 1,
+   "rowRenders": 19,
+   "headerRenders": 1,
+   "filterRenders": 1,
+   "summaryRenders": 1
+  },
+  "scroll": {
+   "latencyMs": 16,
+   "renderMs": 58.2,
+   "slowestCommitMs": 3.6,
+   "commits": 21,
+   "pageRenders": 0,
+   "rowRenders": 424,
+   "headerRenders": 0,
+   "filterRenders": 0,
+   "summaryRenders": 0
+  }
+ },
+ "loading": {
+  "loginReadyMs": 2572,
+  "fcpMs": 2508,
+  "jsGzipKB": 333.8,
+  "files": [
+   "index-FahVSHXw.js",
+   "browser-Ctb9BVPY.js"
+  ]
+ },
+ "raw": {
+  "interactions": [
+   {
+    "firstRenderMs": 1127.6,
+    "heapMB": 10.4,
+    "domNodes": 361,
+    "type": {
+     "latencyMs": 1184,
+     "renderMs": 10043.7,
+     "slowestCommitMs": 1156.5,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 171,
+     "headerRenders": 9,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 1120,
+     "renderMs": 1103.3,
+     "slowestCommitMs": 1103.3,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "flag": {
+     "latencyMs": 1096,
+     "renderMs": 1087.5,
+     "slowestCommitMs": 1087.5,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 51.6,
+     "slowestCommitMs": 2.9,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 424,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 1133.2,
+    "heapMB": 10.4,
+    "domNodes": 361,
+    "type": {
+     "latencyMs": 1152,
+     "renderMs": 10056.5,
+     "slowestCommitMs": 1146.1,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 171,
+     "headerRenders": 9,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 1176,
+     "renderMs": 1152.3,
+     "slowestCommitMs": 1152.3,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "flag": {
+     "latencyMs": 1136,
+     "renderMs": 1120.1,
+     "slowestCommitMs": 1120.1,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 58.2,
+     "slowestCommitMs": 3.6,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 424,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 1133.8,
+    "heapMB": 10.4,
+    "domNodes": 361,
+    "type": {
+     "latencyMs": 1168,
+     "renderMs": 10137.8,
+     "slowestCommitMs": 1160.9,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 171,
+     "headerRenders": 9,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 1128,
+     "renderMs": 1110.8,
+     "slowestCommitMs": 1110.8,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "flag": {
+     "latencyMs": 1104,
+     "renderMs": 1092.4,
+     "slowestCommitMs": 1092.4,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 1,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 62.0,
+     "slowestCommitMs": 5,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 424,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   }
+  ],
+  "loading": [
+   {
+    "loginReadyMs": 2641,
+    "fcpMs": 2588,
+    "jsGzipKB": 333.8,
+    "files": [
+     "index-FahVSHXw.js",
+     "browser-Ctb9BVPY.js"
+    ]
+   },
+   {
+    "loginReadyMs": 2569,
+    "fcpMs": 2500,
+    "jsGzipKB": 333.8,
+    "files": [
+     "index-FahVSHXw.js",
+     "browser-Ctb9BVPY.js"
+    ]
+   },
+   {
+    "loginReadyMs": 2572,
+    "fcpMs": 2508,
+    "jsGzipKB": 333.8,
+    "files": [
+     "index-FahVSHXw.js",
+     "browser-Ctb9BVPY.js"
+    ]
+   }
+  ]
+ }
+}

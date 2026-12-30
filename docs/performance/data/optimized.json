@@ -1,0 +1,358 @@
+{
+ "name": "optimized",
+ "runs": 5,
+ "interactions": {
+  "firstRenderMs": 18.6,
+  "heapMB": 10.6,
+  "domNodes": 369,
+  "type": {
+   "latencyMs": 32,
+   "renderMs": 20.2,
+   "slowestCommitMs": 6.2,
+   "commits": 9,
+   "pageRenders": 9,
+   "rowRenders": 19,
+   "headerRenders": 0,
+   "filterRenders": 9,
+   "summaryRenders": 9
+  },
+  "sort": {
+   "latencyMs": 24,
+   "renderMs": 4.5,
+   "slowestCommitMs": 4.5,
+   "commits": 1,
+   "pageRenders": 1,
+   "rowRenders": 19,
+   "headerRenders": 1,
+   "filterRenders": 0,
+   "summaryRenders": 0
+  },
+  "flag": {
+   "latencyMs": 16,
+   "renderMs": 0.6,
+   "slowestCommitMs": 0.6,
+   "commits": 1,
+   "pageRenders": 1,
+   "rowRenders": 1,
+   "headerRenders": 0,
+   "filterRenders": 0,
+   "summaryRenders": 1
+  },
+  "scroll": {
+   "latencyMs": 16,
+   "renderMs": 37.6,
+   "slowestCommitMs": 3.5,
+   "commits": 21,
+   "pageRenders": 0,
+   "rowRenders": 204,
+   "headerRenders": 0,
+   "filterRenders": 0,
+   "summaryRenders": 0
+  }
+ },
+ "loading": {
+  "loginReadyMs": 1828,
+  "fcpMs": 1780,
+  "jsGzipKB": 195.1,
+  "files": [
+   "index-YRsOhANq.js",
+   "browser-CFLT4tYE.js"
+  ]
+ },
+ "raw": {
+  "interactions": [
+   {
+    "firstRenderMs": 20.5,
+    "heapMB": 10.6,
+    "domNodes": 369,
+    "type": {
+     "latencyMs": 40,
+     "renderMs": 21.6,
+     "slowestCommitMs": 7.8,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 19,
+     "headerRenders": 0,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 24,
+     "renderMs": 4.9,
+     "slowestCommitMs": 4.9,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    },
+    "flag": {
+     "latencyMs": 16,
+     "renderMs": 0.6,
+     "slowestCommitMs": 0.6,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 1,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 38.4,
+     "slowestCommitMs": 3.6,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 204,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 12.7,
+    "heapMB": 10.5,
+    "domNodes": 369,
+    "type": {
+     "latencyMs": 32,
+     "renderMs": 19.8,
+     "slowestCommitMs": 6.9,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 19,
+     "headerRenders": 0,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 24,
+     "renderMs": 4.5,
+     "slowestCommitMs": 4.5,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    },
+    "flag": {
+     "latencyMs": 16,
+     "renderMs": 0.6,
+     "slowestCommitMs": 0.6,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 1,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 37.6,
+     "slowestCommitMs": 3.5,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 204,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 18.6,
+    "heapMB": 10.6,
+    "domNodes": 369,
+    "type": {
+     "latencyMs": 32,
+     "renderMs": 21.4,
+     "slowestCommitMs": 5.8,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 19,
+     "headerRenders": 0,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 16,
+     "renderMs": 4.2,
+     "slowestCommitMs": 4.2,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    },
+    "flag": {
+     "latencyMs": 16,
+     "renderMs": 0.6,
+     "slowestCommitMs": 0.6,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 1,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 37.4,
+     "slowestCommitMs": 2.6,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 204,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 19.4,
+    "heapMB": 10.6,
+    "domNodes": 369,
+    "type": {
+     "latencyMs": 32,
+     "renderMs": 20.2,
+     "slowestCommitMs": 6.2,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 19,
+     "headerRenders": 0,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 24,
+     "renderMs": 4.7,
+     "slowestCommitMs": 4.7,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    },
+    "flag": {
+     "latencyMs": 16,
+     "renderMs": 0.6,
+     "slowestCommitMs": 0.6,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 1,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 40.9,
+     "slowestCommitMs": 3.6,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 204,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   },
+   {
+    "firstRenderMs": 16.5,
+    "heapMB": 10.6,
+    "domNodes": 369,
+    "type": {
+     "latencyMs": 32,
+     "renderMs": 19.6,
+     "slowestCommitMs": 5.7,
+     "commits": 9,
+     "pageRenders": 9,
+     "rowRenders": 19,
+     "headerRenders": 0,
+     "filterRenders": 9,
+     "summaryRenders": 9
+    },
+    "sort": {
+     "latencyMs": 24,
+     "renderMs": 4.4,
+     "slowestCommitMs": 4.4,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 19,
+     "headerRenders": 1,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    },
+    "flag": {
+     "latencyMs": 16,
+     "renderMs": 0.5,
+     "slowestCommitMs": 0.5,
+     "commits": 1,
+     "pageRenders": 1,
+     "rowRenders": 1,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 1
+    },
+    "scroll": {
+     "latencyMs": 16,
+     "renderMs": 34.8,
+     "slowestCommitMs": 2.7,
+     "commits": 21,
+     "pageRenders": 0,
+     "rowRenders": 204,
+     "headerRenders": 0,
+     "filterRenders": 0,
+     "summaryRenders": 0
+    }
+   }
+  ],
+  "loading": [
+   {
+    "loginReadyMs": 1841,
+    "fcpMs": 1800,
+    "jsGzipKB": 195.1,
+    "files": [
+     "index-YRsOhANq.js",
+     "browser-CFLT4tYE.js"
+    ]
+   },
+   {
+    "loginReadyMs": 1872,
+    "fcpMs": 1824,
+    "jsGzipKB": 195.1,
+    "files": [
+     "index-YRsOhANq.js",
+     "browser-CFLT4tYE.js"
+    ]
+   },
+   {
+    "loginReadyMs": 1792,
+    "fcpMs": 1744,
+    "jsGzipKB": 195.1,
+    "files": [
+     "index-YRsOhANq.js",
+     "browser-CFLT4tYE.js"
+    ]
+   },
+   {
+    "loginReadyMs": 1828,
+    "fcpMs": 1780,
+    "jsGzipKB": 195.1,
+    "files": [
+     "index-YRsOhANq.js",
+     "browser-CFLT4tYE.js"
+    ]
+   },
+   {
+    "loginReadyMs": 1788,
+    "fcpMs": 1736,
+    "jsGzipKB": 195.1,
+    "files": [
+     "index-YRsOhANq.js",
+     "browser-CFLT4tYE.js"
+    ]
+   }
+  ]
+ }
+}

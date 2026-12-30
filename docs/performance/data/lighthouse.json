@@ -1,0 +1,26 @@
+{
+ "initial": {
+  "score": 99.0,
+  "FCP": 758.9,
+  "LCP": 758.9,
+  "TBT": 139.5,
+  "transferKB": 335.6,
+  "unusedJs": [
+   "Est savings of 213\u00a0KiB",
+   "Est savings of 213\u00a0KiB",
+   "Est savings of 213\u00a0KiB"
+  ]
+ },
+ "optimized": {
+  "score": 99.0,
+  "FCP": 764.3,
+  "LCP": 764.3,
+  "TBT": 113,
+  "transferKB": 199.9,
+  "unusedJs": [
+   "Est savings of 93\u00a0KiB",
+   "Est savings of 93\u00a0KiB",
+   "Est savings of 93\u00a0KiB"
+  ]
+ }
+}

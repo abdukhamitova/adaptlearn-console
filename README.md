@@ -16,16 +16,31 @@ The researcher uses this console to analyse learner behaviour, manage content bl
 | `auth` | Login, route guard, researcher profile | Authentication & profile |
 | `dashboard` | KPIs, accuracy trend, decision distribution, topic mastery | Dashboard & analytics, data visualization |
 | `learners` | Per-learner behaviour analytics (accuracy, response time, mastery, input mode, risk) | Analytics, data visualization |
+| `attempts` | Log of 5,000 attempts: search, filters, sorting, flags, topic chart (Assignment 2) | Data-intensive table |
 | `content` | Kanban board of content blocks: draft → review → published, create/delete | Project / task management |
 | `adaptation` | Adaptation rule parameters + live decision simulator | Business logic of the thesis |
 | `notifications` | Server alerts + events from other modules, unread counter | Notifications |
 | `settings` | Theme, notification toggle, API error simulation | User settings |
 
+## Assignment 2: performance optimization
+
+| Metric (5,000 rows) | Initial (`a2-initial`) | Optimized (`a2-optimized`) |
+|---|---:|---:|
+| Sort: click to next paint | 2,480 ms | 24 ms |
+| Rows rendered when one row is flagged | 5,000 | 1 |
+| DOM elements | 70,093 | 369 |
+| JavaScript for the first screen (gzip) | 330.6 kB | 195.1 kB |
+
+All results, screenshots and how to repeat the measurements: [docs/performance](docs/performance/README.md).
+
+![React DevTools Profiler, optimized version](docs/performance/screenshots/react-profiler-flame-optimized.png)
+
 ## Tech stack
 
 - React 18 + Vite 5
 - Redux Toolkit (slices, `createAsyncThunk`, entity adapters, memoised selectors, listener middleware)
-- React Router 6 (lazy-loaded routes)
+- React Router 6 (pages loaded with `React.lazy` + `Suspense`)
+- react-window (list virtualization)
 - Recharts (charts)
 - Mock Service Worker 2 (mock REST API in the browser)
 - Vitest (unit tests for business logic and reducers)
@@ -44,8 +59,10 @@ Demo login: `researcher@aitu.edu.kz` / `demo123`
 Other commands:
 
 ```bash
-npm test           # 17 unit tests (business logic + reducers)
+npm test           # 22 unit tests (business logic + reducers)
 npm run build      # production build into dist/
+npm run analyze    # build + bundle treemap
+npm run build:profile  # production build with React Profiler
 npm run preview    # serve the production build (mock API works here too)
 ```
 

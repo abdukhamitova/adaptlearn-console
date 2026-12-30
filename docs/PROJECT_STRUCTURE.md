@@ -18,16 +18,18 @@ src/
 │       ├── lib/             # pure business logic (no React/Redux), unit-tested
 │       ├── containers/      # smart components: read store, dispatch actions
 │       └── components/      # presentational components: props in, events out
-│   ├── auth/  dashboard/  learners/  content/  adaptation/  notifications/  settings/
+│   ├── auth/  dashboard/  learners/  attempts/  content/  adaptation/  notifications/  settings/
 ├── shared/                  # SHARED LAYER — domain-agnostic, reused by all features
 │   ├── api/httpClient.js    # single fetch wrapper (base URL, token, errors)
 │   ├── model/asyncState.js  # one shape for async status + reducer helper
 │   ├── hooks/               # useFetchOnMount, useDebouncedValue
 │   ├── ui/                  # Card, StatCard, Button, Badge, AsyncBoundary, PageHeader
 │   │   └── charts/          # LineChartCard, BarChartCard, PieChartCard
+│   ├── perf/                # render counters and Profiler callback, active with ?perf=1
 │   └── lib/                 # format.js, storage.js
 └── mocks/                   # DATA LAYER for development
     ├── data.js              # seeded simulated learners, attempts, content
+    ├── attemptLog.js        # 5,000 simulated attempts for the attempt log
     ├── handlers.js          # REST endpoints with latency and error simulation
     └── browser.js           # MSW worker setup
 ```
